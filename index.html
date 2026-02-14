@@ -1,0 +1,101 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sənə Özəl ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            max-width: 400px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        /* Şəkil və Böyümə Effekti */
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #ff4d6d;
+            margin-bottom: 20px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Böyüdülmüş hal üçün klass */
+        .img-enlarged {
+            transform: scale(1.8); /* Şəkli 1.8 dəfə böyüdür */
+            border-radius: 15px;    /* Böyüyəndə küncləri azca yumşaq olsun */
+            z-index: 100;
+            position: relative;
+        }
+
+        h1 { color: #ff4d6d; margin-bottom: 10px; font-size: 1.8rem; }
+        p { color: #444; font-size: 1.1rem; line-height: 1.5; }
+
+        .hint {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        audio {
+            margin-top: 20px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <img src="biz.jpg" alt="Bizim Şəkil" class="profile-img" id="myImage" onclick="celebrateAndEnlarge()">
+        
+        <h1>Sevgililər Günün Mübarək! 🌹</h1>
+        <p>Həyatımdakı varlığın üçün təşəkkür edirəm. Hər saniyəm səninlə daha gözəldir.</p>
+        
+        <p class="hint">(Sürpriz üçün şəklin üzərinə toxun!)</p>
+
+        <audio id="loveSong" controls autoplay loop>
+            <source src="musiqi.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script>
+        function celebrateAndEnlarge() {
+            const img = document.getElementById('myImage');
+            
+            // Şəklin böyüyüb-kiçilməsini yoxlayırıq
+            img.classList.toggle('img-enlarged');
+
+            // Konfeti effektini işə salırıq
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff4d6d', '#ffafbd', '#ffffff']
+            });
+        }
+    </script>
+</body>
+</html>
